@@ -23,9 +23,19 @@ An Aegisub automation script that translates dialogue lines with [sublingo.cc](h
 
 The script calls `curl`, which ships with Windows 10+, macOS and most Linux distributions.
 
+## How do I keep the original subtitle above its translation?
+
+Select a dialogue line and choose **Bilingual: original on top**. For example, if the original text is `Bonjour !` and the translator returns `Hello!`, the resulting ASS event looks like this:
+
+```ass
+Dialogue: 0,0:00:01.20,0:00:03.50,Default,,0,0,0,,Bonjour !\NHello!
+```
+
+Aegisub displays the two strings on separate lines from 1.20 to 3.50 seconds. Both share the original style and time span. Comment lines and ASS vector drawings are skipped. For a subtitle file on a computer without Aegisub, use [SubLingo’s browser guide to translating ASS files](https://sublingo.cc/guides/how-to-translate-ass-subtitles).
+
 ## Privacy
 
-The dialogue text of the lines you translate is sent to `https://sublingo.cc/api/translate`. Nothing else in the file (styles, timing, file name) is sent.
+The plugin sends the selected dialogue text, including inline override tags, to `https://sublingo.cc/api/translate`. It also sends the target language and any glossary entries you supply. The file name, event timestamps and style definitions stay in Aegisub.
 
 ## Status
 
